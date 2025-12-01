@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "keycloak-dev": {
+      "command": "npx",
+      "args": ["-y", "another-keycloak-mcp"],
+      "env": {
+        "KEYCLOAK_URL": "http://0.0.0.0:8082",
+        "KEYCLOAK_REALM": "master",
+        "KEYCLOAK_ADMIN_USERNAME": "admin",
+        "KEYCLOAK_ADMIN_PASSWORD": "admin",
+        "OPERATION_MODE": "development",
+        "READ_ONLY_MODE": "false",
+        "LOG_LEVEL": "info"
+      }
+    },
+    "keycloak-prod-readonly": {
+      "command": "npx",
+      "args": ["-y", "another-keycloak-mcp"],
+      "env": {
+        "KEYCLOAK_URL": "https://keycloak.example.com",
+        "KEYCLOAK_REALM": "production",
+        "KEYCLOAK_ADMIN_USERNAME": "admin",
+        "KEYCLOAK_ADMIN_PASSWORD": "your-secure-password",
+        "OPERATION_MODE": "production",
+        "READ_ONLY_MODE": "true",
+        "LOG_LEVEL": "warn"
+      }
+    },
+    "keycloak-local": {
+      "command": "node",
+      "args": ["/path/to/another-keycloak-mcp/dist/index.js"],
+      "env": {
+        "KEYCLOAK_URL": "http://localhost:8080",
+        "KEYCLOAK_REALM": "master",
+        "KEYCLOAK_ADMIN_USERNAME": "admin",
+        "KEYCLOAK_ADMIN_PASSWORD": "admin",
+        "OPERATION_MODE": "development",
+        "READ_ONLY_MODE": "false",
+        "LOG_LEVEL": "debug"
+      }
+    }
+  }
+}
